@@ -1,0 +1,21 @@
+#ifndef FT_PRINTF_H
+# define FT_PRINTF_H
+
+# include <stdarg.h>
+# include <unistd.h>
+# include "libft/libft.h"
+
+/* 3_ft_printf.c */
+int	ft_printf(const char *format, ...);
+int	ft_format(char c, va_list *args);
+
+/* 2_print_chars.c */
+int	ft_print_char(int c);
+int	ft_print_str(char *s);
+
+/* 1_print_nbrs.c */
+int	ft_putnbr(long n);
+int	ft_putnbr_base(unsigned long n, char *base);
+int	ft_putptr(void *p);
+
+#endif
