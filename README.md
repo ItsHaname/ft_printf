@@ -48,7 +48,7 @@ ft_printf/
 
 ### Project UML
 
-<img width="1049" height="675" alt="image" src="https://github.com/user-attachments/assets/bccb33bb-a288-4dee-8127-77f33cd44772" />
+<img width="1185" height="722" alt="image" src="https://github.com/user-attachments/assets/ba615a6d-bda9-48ea-a44c-ed5d178387ee" />
 
 ## Instructions
 
