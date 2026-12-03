@@ -1,8 +1,17 @@
 *This project has been created as part of the 42 curriculum by haait-ba.*
 
-# ft_printf
+<div align="center">
 
-> Because `ft_putnbr()` and `ft_putstr()` aren't enough.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:060b12,100:00babc&height=200&section=header&text=ft_printf&fontSize=64&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Because%20ft_putnbr()%20and%20ft_putstr()%20aren%27t%20enough&descAlignY=58&descSize=16" alt="ft_printf" />
+
+<img src="https://img.shields.io/badge/42-Circle%201-00BABC?style=for-the-badge&logo=42&logoColor=white" alt="42 Circle 1" />
+<img src="https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white" alt="C" />
+<img src="https://img.shields.io/badge/Norminette-OK-success?style=for-the-badge" alt="Norminette OK" />
+<img src="https://img.shields.io/badge/variadic-va__arg-060b12?style=for-the-badge" alt="variadic" />
+
+</div>
+
+---
 
 ## Description
 
@@ -61,8 +70,8 @@ so the final library is self-contained.
 
 ```bash
 make        # build libftprintf.a
-make clean  # remove object files
-make fclean # remove object files and libftprintf.a
+make clean  # remove object files (ft_printf and libft)
+make fclean # clean + remove libftprintf.a and libft/libft.a
 make re     # fclean + all
 ```
 
@@ -123,17 +132,18 @@ original `printf()` on the same format string and arguments.
 - the base is simply a string: `"0123456789"` for `%u`, `"0123456789abcdef"` for `%x` and
   `%p`, `"0123456789ABCDEF"` for `%X`.
 
-`ft_putnbr(long n)` handles the signed cases (`%d`, `%i`): it writes the `-` sign, then calls
-`ft_putnbr_base` with `"0123456789"`. It works on a `long`, so `INT_MIN` can be negated without
-overflow. `ft_putptr()` prints `0x` followed by the
+`ft_putnbr(long n)` handles the signed cases (`%d`, `%i`) with its own loop: it writes the `-`
+sign, then stores the digits (`n % 10 + '0'`) in a local array and writes them backwards. It
+works on a `long`, so `INT_MIN` can be negated without overflow. `ft_putptr()` prints `0x` followed by the
 address in lowercase hexadecimal (or `(nil)` for a `NULL` pointer, like glibc).
 
 ### Data structure
 
 - **`va_list`**: the only "dynamic" data structure needed. It is passed **by address**
   (`va_list *`) to `ft_format()` so that every call to `va_arg` advances the same list.
-- **A fixed-size local `char` array** (`tab[64]`) used as a stack to reverse the digits of a
-  number. A 64-bit value needs at most 64 digits in base 2, so 64 is always enough.
+- **A fixed-size local `char` array** used as a stack to reverse the digits of a number:
+  `tab[64]` in `ft_putnbr_base` (a 64-bit value needs at most 64 digits in base 2) and
+  `tab[20]` in `ft_putnbr` (a 64-bit value needs at most 20 digits in base 10).
 - **Base strings** (`"0123456789abcdef"`, ...) used as lookup tables: `base[n % len]` gives the
   digit directly.
 
@@ -174,3 +184,17 @@ they call each other before writing the code.
 
 AI was **not** used to write the code of the project. All the source code, the algorithm and
 the tests were written and understood by me.
+
+---
+
+<div align="center">
+
+**Hanane** · haait-ba · 1337
+
+<a href="https://github.com/ItsHaname/Common-Core"><img src="https://img.shields.io/badge/Common%20Core-all%20projects-00BABC?style=for-the-badge&logo=42&logoColor=white" alt="Common Core" /></a>
+<a href="https://github.com/ItsHaname/libft"><img src="https://img.shields.io/badge/libft-my%20library-060b12?style=for-the-badge&logo=c&logoColor=white" alt="libft" /></a>
+<a href="https://github.com/ItsHaname"><img src="https://img.shields.io/badge/GitHub-ItsHaname-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00babc,100:060b12&height=120&section=footer" alt="footer" />
+
+</div>

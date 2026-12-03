@@ -22,9 +22,7 @@ int	ft_putnbr(long n)
 	if (n < 0)
 	{
 		n = -n;
-		if (write(1, "-", 1) == -1)
-			return (-1);
-		count++;
+		count += write(1, "-", 1);
 	}
 	i = 0;
 	if (n == 0)
