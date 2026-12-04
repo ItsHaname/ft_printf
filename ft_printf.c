@@ -33,18 +33,12 @@ int	ft_format(char c, va_list *ap)
 	return (0);
 }
 
-int	ft_add(int count, int ret)
-{
-	if (count == -1 || ret == -1)
-		return (-1);
-	return (count + ret);
-}
-
 int	ft_printf(const char *format, ...)
 {
 	va_list	ap;
 	int		i;
 	int		count;
+	int		ret;
 
 	if (!format)
 		return (-1);
@@ -53,13 +47,15 @@ int	ft_printf(const char *format, ...)
 	count = 0;
 	while (format[i] && count != -1)
 	{
+		ret = 0;
 		if (format[i] == '%' && format[i + 1])
-		{
-			i++;
-			count = ft_add(count, ft_format(format[i], &ap));
-		}
+			ret = ft_format(format[++i], &ap);
 		else if (format[i] != '%')
-			count = ft_add(count, ft_print_char(format[i]));
+			ret = ft_print_char(format[i]);
+		if (ret == -1)
+			count = -1;
+		else
+			count += ret;
 		i++;
 	}
 	va_end(ap);

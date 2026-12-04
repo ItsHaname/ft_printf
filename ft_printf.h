@@ -20,7 +20,6 @@
 /* ft_printf.c */
 int	ft_printf(const char *format, ...);
 int	ft_format(char c, va_list *args);
-int	ft_add(int count, int ret);
 
 /* print_chars.c */
 int	ft_print_char(int c);
