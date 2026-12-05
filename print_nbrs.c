@@ -18,12 +18,11 @@ int	ft_putnbr(long n)
 	int		i;
 	int		count;
 
-	count = 0;
+	count = (n < 0);
+	if (n < 0 && write(1, "-", 1) == -1)
+		return (-1);
 	if (n < 0)
-	{
 		n = -n;
-		count += write(1, "-", 1);
-	}
 	i = 0;
 	if (n == 0)
 		tab[i++] = '0';
