@@ -132,18 +132,17 @@ original `printf()` on the same format string and arguments.
 - the base is simply a string: `"0123456789"` for `%u`, `"0123456789abcdef"` for `%x` and
   `%p`, `"0123456789ABCDEF"` for `%X`.
 
-`ft_putnbr(long n)` handles the signed cases (`%d`, `%i`) with its own loop: it writes the `-`
-sign, then stores the digits (`n % 10 + '0'`) in a local array and writes them backwards. It
-works on a `long`, so `INT_MIN` can be negated without overflow. `ft_putptr()` prints `0x` followed by the
+`ft_putnbr(long n)` handles the signed cases (`%d`, `%i`): it writes the `-` sign, then calls
+`ft_putnbr_base` with `"0123456789"`. It works on a `long`, so `INT_MIN` can be negated without
+overflow. `ft_putptr()` prints `0x` followed by the
 address in lowercase hexadecimal (or `(nil)` for a `NULL` pointer, like glibc).
 
 ### Data structure
 
 - **`va_list`**: the only "dynamic" data structure needed. It is passed **by address**
   (`va_list *`) to `ft_format()` so that every call to `va_arg` advances the same list.
-- **A fixed-size local `char` array** used as a stack to reverse the digits of a number:
-  `tab[64]` in `ft_putnbr_base` (a 64-bit value needs at most 64 digits in base 2) and
-  `tab[20]` in `ft_putnbr` (a 64-bit value needs at most 20 digits in base 10).
+- **A fixed-size local `char` array** (`tab[64]`) used as a stack to reverse the digits of a
+  number. A 64-bit value needs at most 64 digits in base 2, so 64 is always enough.
 - **Base strings** (`"0123456789abcdef"`, ...) used as lookup tables: `base[n % len]` gives the
   digit directly.
 
