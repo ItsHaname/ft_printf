@@ -59,14 +59,16 @@ cc -Wall -Wextra -Werror main.c libftprintf.a -o test
 
 All numbers use one function, `ft_putnbr_base()`: the digits are found with `n % base_len`,
 stored in an array, then written backwards. Only the base string changes
-(`"0123456789"`, `"0123456789abcdef"`, `"0123456789ABCDEF"`). `ft_putnbr()` prints the `-`
-sign then calls `ft_putnbr_base()`, and `ft_putptr()` prints `0x` then calls it.
+(`"0123456789"`, `"0123456789abcdef"`, `"0123456789ABCDEF"`). `ft_putptr()` prints `0x` then
+calls it. `ft_putnbr()` (for `%d` and `%i`) has its own loop: it prints the `-` sign, then the
+digits in base 10, using a `long` so that `INT_MIN` can be negated without overflow.
 
-**Data structure.** A `va_list` passed by address to `ft_format()`, and a local array
-`char tab[64]` to reverse the digits (64 digits is the maximum for a 64-bit number).
+**Data structure.** A `va_list` passed by address to `ft_format()`, and a local array to
+reverse the digits: `tab[64]` in `ft_putnbr_base()` (64 digits is the maximum in base 2) and
+`tab[20]` in `ft_putnbr()` (20 digits is the maximum in base 10).
 
 **Justification.** One pass and no `malloc`: simple, fast, and no memory leaks. One base
-function for every number avoids duplicated code, and adding a conversion is just one line
+function for `%u`, `%x`, `%X` and `%p` avoids duplicated code, and adding a conversion is just one line
 in `ft_format()`.
 
 ## Resources

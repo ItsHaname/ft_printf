@@ -39,18 +39,31 @@ int	ft_putnbr_base(unsigned long n, char *base)
 
 int	ft_putnbr(long n)
 {
-	int	count;
+	char	tab[20];
+	int		i;
+	int		count;
 
+	count = 0;
 	if (n < 0)
 	{
 		if (write(1, "-", 1) == -1)
 			return (-1);
-		count = ft_putnbr_base(-n, "0123456789");
-		if (count == -1)
-			return (-1);
-		return (1 + count);
+		n = -n;
+		count = 1;
 	}
-	return (ft_putnbr_base(n, "0123456789"));
+	i = 0;
+	if (n == 0)
+		tab[i++] = '0';
+	while (n > 0)
+	{
+		tab[i++] = n % 10 + '0';
+		n = n / 10;
+	}
+	count += i;
+	while (i > 0)
+		if (write(1, &tab[--i], 1) == -1)
+			return (-1);
+	return (count);
 }
 
 int	ft_putptr(void *p)
