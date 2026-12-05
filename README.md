@@ -57,7 +57,7 @@ cc -Wall -Wextra -Werror main.c libftprintf.a -o test
 - every function returns the number of characters printed, and `ft_printf` adds them up;
 - if a `write()` fails, `-1` is returned and `ft_printf` stops and returns `-1`.
 
-All numbers use one function, `ft_putnbr_base()`: the digits are found with `n % base_len`,
+`%u`, `%x`, `%X` and `%p` use one function, `ft_putnbr_base()`: the digits are found with `n % base_len`,
 stored in an array, then written backwards. Only the base string changes
 (`"0123456789"`, `"0123456789abcdef"`, `"0123456789ABCDEF"`). `ft_putptr()` prints `0x` then
 calls it. `ft_putnbr()` (for `%d` and `%i`) has its own loop: it prints the `-` sign, then the
