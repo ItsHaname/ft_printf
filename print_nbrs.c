@@ -12,22 +12,6 @@
 
 #include "ft_printf.h"
 
-int	ft_putnbr(long n)
-{
-	int	count;
-
-	if (n < 0)
-	{
-		if (write(1, "-", 1) == -1)
-			return (-1);
-		count = ft_putnbr_base(-n, "0123456789");
-		if (count == -1)
-			return (-1);
-		return (1 + count);
-	}
-	return (ft_putnbr_base(n, "0123456789"));
-}
-
 int	ft_putnbr_base(unsigned long n, char *base)
 {
 	char			tab[64];
@@ -51,6 +35,22 @@ int	ft_putnbr_base(unsigned long n, char *base)
 			return (-1);
 	}
 	return (count);
+}
+
+int	ft_putnbr(long n)
+{
+	int	count;
+
+	if (n < 0)
+	{
+		if (write(1, "-", 1) == -1)
+			return (-1);
+		count = ft_putnbr_base(-n, "0123456789");
+		if (count == -1)
+			return (-1);
+		return (1 + count);
+	}
+	return (ft_putnbr_base(n, "0123456789"));
 }
 
 int	ft_putptr(void *p)
